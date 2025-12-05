@@ -1,3 +1,4 @@
+import CriptoSearchForm from "./components/CriptoSearchForm"
 
 
 function App() {
@@ -6,6 +7,10 @@ function App() {
     <>
       <div className="container">
         <h1 className="app-title">Cotizador de <span>Criptomonedas</span></h1>
+      </div>
+
+      <div className="content">
+          <CriptoSearchForm />
       </div>
     </>
   )
