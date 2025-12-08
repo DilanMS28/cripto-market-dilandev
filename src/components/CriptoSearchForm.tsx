@@ -1,7 +1,11 @@
+import { useCryptoStore } from "../store/store";
 import { currencies } from "../data";
 
 
 export default function CriptoSearchForm() {
+
+    const cryptoCurrencies = useCryptoStore((state) => state.cryptoCurrencies)
+
     return (
         <form className="form">
 
@@ -21,12 +25,18 @@ export default function CriptoSearchForm() {
             <div className="field">
                 <label htmlFor="criptcurrency">Criptomoneda:</label>
                 <select name="criptcurrency" id="criptcurrency">
+
                     <option value="">-- Seleccione --</option>
+
+                    {cryptoCurrencies.map(crypto => (
+                        <option key={crypto.CoinInfo.Name} value={crypto.CoinInfo.Name}>{crypto.CoinInfo.FullName}</option>
+                    ))}
+                    
                 </select>
             </div>
 
             <input type="submit" value="Cotizar" />
-            
+
         </form>
     )
 }
