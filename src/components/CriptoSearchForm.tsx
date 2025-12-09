@@ -8,6 +8,7 @@ import ErrorMessage from "./ErrorMessage";
 export default function CriptoSearchForm() {
 
     const cryptoCurrencies = useCryptoStore((state) => state.cryptoCurrencies);
+    const fetchData = useCryptoStore((state) => state.fetchData);
 
     const [pair, setPair] = useState<Pair>({
         currency: "",
@@ -33,6 +34,7 @@ export default function CriptoSearchForm() {
 
         //pasa la validación
         setError("");
+        fetchData(pair);
 
         //consultar la api
 
